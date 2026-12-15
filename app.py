@@ -106,7 +106,7 @@ FIRST, LAST = daily.index.min(), daily.index.max()
 
 st.markdown(f"""
 <div class="app-header">
-  <div class="app-overline">Presidential SI Project</div>
+  <div class="app-overline">Presidential SI Challenge</div>
   <div class="app-title">Multi-Horizon Soil Moisture Forecasting at Five Depths in Western North Carolina</div>
   <div class="app-subtitle">Forecasts from 1 day to 3 months ahead using SARIMA, Prophet and LSTM models,
   compared with a persistence baseline. Data: NOAA U.S. Climate Reference Network station 53878

@@ -2,7 +2,7 @@
 
 A web app that forecasts daily soil moisture **1 day, 3 days, 1 week, 1 month and 3 months ahead** with three pre-trained models (**SARIMA**, **Prophet** and an **LSTM** neural network), and compares them with the **persistence** baseline (*the future equals today*).
 
-The models were built for a Presidential SI project using data from the NOAA U.S. Climate Reference Network station **53878, Asheville 13 S, North Carolina** (Nov 2009 – Jun 2026), at depths of 5, 10, 20, 50 and 100 cm.
+The models were built for the Presidential SI Challenge using data from the NOAA U.S. Climate Reference Network station **53878, Asheville 13 S, North Carolina** (Nov 2009 – Jun 2026), at depths of 5, 10, 20, 50 and 100 cm.
 
 ## What the app does
 
