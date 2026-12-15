@@ -235,25 +235,21 @@ with tab_forecast:
                 for _, r in key.iterrows())
             st.markdown(f'<div class="card-row">{cards}</div>', unsafe_allow_html=True)
 
-            # ---- chart: recent history and the daily forecast path on a fixed 0 - 0.5 axis
+            # ---- chart: recent history and the forecast horizons on a fixed 0 - 0.5 axis
             fig, ax = plt.subplots(figsize=(12, 5.2), dpi=150)
             history_days = 150
             hist = moisture.loc[origin - pd.Timedelta(days=history_days):]
             ax.scatter(hist.index, hist.values, s=16, color=COLORS["Observed"], alpha=0.65, linewidths=0,
                        label="Observed (before issue date)", zorder=2)
             dates = pd.to_datetime(path["Date"])
-            ax.plot([origin, *dates], [today, *path["Forecast"]], "-", color=COLORS[model], lw=1.8,
-                    alpha=0.8, zorder=4)
-            daily_ms = 3.5
-            ax.plot(dates, path["Forecast"], "o", color=COLORS[model], ms=daily_ms, zorder=5,
-                    label=f"{model} forecast (one point per day)")
-            ax.scatter(pd.to_datetime(key["Date"]), key["Forecast"], s=110, color=COLORS[model],
+            # forecast shown only at the five horizons (1 day, 3 days, 1 week, 1 month, 3 months)
+            ax.scatter(pd.to_datetime(key["Date"]), key["Forecast"], s=120, color=COLORS[model],
                        edgecolor="#102a43", linewidths=1.4, zorder=6,
-                       label="Forecast horizons (labelled)")
+                       label=f"{model} forecast at each horizon")
             # label every horizon; the first three are close together, so stack their labels
             offsets = {"1 day": 34, "3 days": 62, "1 week": 90, "1 month": 34, "3 months": 62}
             for _, r in key.iterrows():
-                up = r["Forecast"] < 0.33          # put labels below the line when it is high
+                up = r["Forecast"] < 0.33          # put labels below the point when it is high
                 dy = offsets[r["Horizon"]] * (1 if up else -1)
                 ax.annotate(f'{r["Horizon"]}: {r["Forecast"]:.3f}', (pd.Timestamp(r["Date"]), r["Forecast"]),
                             xytext=(-8 if r["Days ahead"] == 90 else 6, dy), textcoords="offset points",
